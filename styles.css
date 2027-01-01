@@ -1,0 +1,58 @@
+:root{--bg:#0b0b0b;--card:#151515;--line:#33291a;--gold:#d4af37;--text:#f4efe2;--mute:#a39a86;--bad:#ff7b6b}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--text);font:15px/1.5 "Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0b0b0b;border-bottom:1px solid var(--line);display:flex;gap:24px;align-items:center;padding:10px 20px}
+.brand{display:flex;align-items:center;gap:8px;font-size:20px;letter-spacing:2px;direction:ltr}.brand b{color:var(--gold)}
+.brand img{width:36px;height:36px;object-fit:contain}
+nav{display:flex;gap:4px}
+button,input,select{font:inherit;color:inherit;border-radius:8px;min-height:42px}
+button{background:var(--card);border:1px solid var(--line);padding:6px 14px;cursor:pointer}
+button:hover{border-color:var(--gold)}
+button.primary{background:linear-gradient(135deg,#e6c65c,#b8901f);color:#111;border:0;font-weight:700}
+button.danger{color:var(--bad)}
+button:disabled{opacity:.4;cursor:default}
+nav button{background:none;border-color:transparent;color:var(--mute)}nav button.on{color:var(--gold);border-color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input,select{background:#101010;border:1px solid var(--line);padding:6px 10px;width:100%;min-width:0}
+main{padding:20px;max-width:1300px;margin:auto}
+h1{font-size:20px;color:var(--gold);margin-bottom:14px}
+.bar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}.bar input,.bar select{flex:1;width:auto;min-width:130px}
+.pos{display:grid;grid-template-columns:1fr 370px;gap:20px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+.item{padding:8px;text-align:start;display:flex;flex-direction:column;gap:4px}
+.thumb{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;background:#1f1b12;display:grid;place-items:center;color:var(--gold);font-size:30px}
+.price{color:var(--gold);font-weight:700}.mute{color:var(--mute);font-size:13px}.low{color:var(--bad)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.cart{position:sticky;top:80px;max-height:calc(100vh - 100px);overflow:auto}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row>.grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.row .thumb{width:52px;flex:none;font-size:18px}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:42px;padding:0}
+.total{font-size:22px;color:var(--gold);font-weight:700}
+label{display:block;margin-top:10px;color:var(--mute);font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+dialog{margin:auto;background:var(--card);color:var(--text);border:1px solid var(--gold);border-radius:14px;padding:18px;width:min(520px,94vw);max-height:92vh}
+dialog::backdrop{background:#000c}
+video{width:100%;border-radius:8px}
+#toast{position:fixed;bottom:20px;inset-inline:16px;margin:auto;max-width:460px;background:#222;border:1px solid var(--gold);border-radius:10px;padding:12px;text-align:center;opacity:0;pointer-events:none;transition:.2s;z-index:20}
+#toast.show{opacity:1}#toast.err{border-color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+#receipt{display:none}
+.fab{display:none}
+@media(max-width:800px){
+  header{display:block;padding:8px 10px}.brand{justify-content:center}
+  nav{margin-top:6px}nav button{flex:1;padding:4px 2px;font-size:13px}
+  main{padding:12px 12px 90px}
+  .pos{grid-template-columns:1fr}.cart{position:static;max-height:none}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr))}
+  .fab{display:block;position:fixed;bottom:12px;inset-inline:12px;z-index:6;min-height:50px}
+  input,select{font-size:16px}
+  .stats{grid-template-columns:1fr}
+}
+@media print{
+  body{background:#fff;color:#000}header,main,dialog,#toast{display:none!important}
+  #receipt{display:block;width:72mm;margin:auto;font-size:12px;text-align:center}
+  #receipt table{width:100%;border-collapse:collapse}#receipt td{border-bottom:1px dashed #999;padding:3px;text-align:start}
+  #receipt img{max-width:30mm;max-height:20mm}
+}
